@@ -1,16 +1,10 @@
 class Solution {
 public:
+    static bool comparator(int &a,int &b){
+        return a%2 < b%2;
+    }
     vector<int> sortArrayByParity(vector<int>& nums) {
-        int k=0;
-        int i=0;
-        int n=nums.size();
-        while(i<n){
-            if(nums[i]%2==0){
-                swap(nums[k],nums[i]);
-                k++;
-            }
-            i++;
-        }
+        sort(begin(nums),end(nums),comparator);
         return nums;
     }
 };
